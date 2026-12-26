@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo | Papelaria Bellazarts</title>
+  <style>
+    :root {
+      --turquesa: #40b5ad;
+      --coral: #ff7f6e;
+      --fundo: #fdfaf6;
+      --texto: #333;
+      --branco: #ffffff;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+    body {
+      margin: 0;
+      background-color: var(--fundo);
+      color: var(--texto);
+      padding: 16px;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      color: var(--turquesa);
+      font-size: 1.8rem;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    .catalogo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--branco);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #222;
+    }
+
+    .preco {
+      font-weight: bold;
+      color: var(--coral);
+      font-size: 1.1rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    button {
+      background-color: var(--turquesa);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Papelaria Bellazarts</h1>
+    <p>Beleza em cada criação — escolha seu produto e peça pelo WhatsApp</p>
+  </header>
+
+  <main class="catalogo">
+    <!-- Produto 1 -->
+    <div class="card">
+      <h2>Topo de Bolo Simples</h2>
+      <div class="preco">R$ 15,00 (a partir de)</div>
+      <input type="text" id="nome-1" placeholder="Seu nome" />
+      <input type="number" id="qtd-1" value="1" min="1" placeholder="Quantidade" />
+      <textarea id="detalhe-1" rows="2" placeholder="Tema, nome/idade no topo..."></textarea>
+      <button onclick="enviarPedido('Topo de Bolo Simples', '15,00', 1)">Pedir no WhatsApp</button>
+    </div>
+
+    <!-- Produto 2 -->
+    <div class="card">
+      <h2>Tags Circulares Personalizadas</h2>
+      <div class="preco">R$ 12,00 (kit)</div>
+      <input type="text" id="nome-2" placeholder="Seu nome" />
+      <input type="number" id="qtd-2" value="1" min="1" placeholder="Quantidade" />
+      <textarea id="detalhe-2" rows="2" placeholder="Tamanho, cores e frase desejada..."></textarea>
+      <button onclick="enviarPedido('Tags Circulares Personalizadas', '12,00', 2)">Pedir no WhatsApp</button>
+    </div>
+  </main>
+
+  <script>
+    function enviarPedido(produto, preco, id) {
+      // Troque pelo seu número com DDD (apenas números, começando com 55)
+      const numeroWhatsApp = "5586988362015";
+
+      const nome = document.getElementById(`nome-${id}`).value || "Não informado";
+      const qtd = document.getElementById(`qtd-${id}`).value || "1";
+      const detalhe = document.getElementById(`detalhe-${id}`).value || "A combinar";
+
+      const mensagem = `Olá! Vim pelo catálogo da Papelaria Bellazarts e quero fazer um pedido:\n\n` +
+        `*Produto:* ${produto}\n` +
+        `*Valor ref.:* R$ ${preco}\n` +
+        `*Quantidade:* ${qtd}\n` +
+        `*Cliente:* ${nome}\n` +
+        `*Detalhes/Tema:* ${detalhe}`;
+
+      const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
